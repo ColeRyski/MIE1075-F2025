@@ -1,0 +1,342 @@
+<?xml version="1.0"?>
+
+<robot name="gardenbot">
+
+<link name="rail">
+
+	<visual>
+		<geometry>
+			<box size="0.1 10 0.3"/>
+		</geometry>
+		<origin rpy="0 0 0" xyz="0 0 0.15"/>
+		<material name="gold">
+			<color rgba="1 0.8 0 1"/>
+		</material>
+	</visual>
+
+	<collision>
+		<geometry>
+			<box size="0.1 10 0.3"/>
+		</geometry>
+		<origin rpy="0 0 0" xyz="0 0 0.15"/>
+	</collision>
+
+	<inertial>
+		<mass value="30"/>
+		<inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01"/>
+		<origin rpy="0 0 0" xyz="0 0 0.15"/>
+	</inertial>
+
+</link>
+
+<joint name="rail_joint" type="prismatic">
+	<parent link="rail"/>
+	<child link="core"/>
+	<origin xyz="0 0 0.3"/>
+	<axis xyz="0 1 0"/>
+	<limit effort="300" velocity="2.0" lower="-5" upper="5"/>
+</joint>
+
+<link name="core">
+
+	<visual>
+		<geometry>
+			<box size="1 1 1"/>
+		</geometry>
+		<origin rpy="0 0 0" xyz="0 0 0.3"/>
+		<material name="grey">
+			<color rgba="0.25 0.25 0.25 0.9"/>
+		</material>
+	</visual>
+
+	<collision>
+		<geometry>
+			<box size="1 1 1"/>
+		</geometry>
+		<origin rpy="0 0 0" xyz="0 0 0.3"/>
+	</collision>
+
+	<inertial>
+		<mass value="15"/>
+		<inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01"/>
+		<origin rpy="0 0 0" xyz="0 0 0.3"/>
+	</inertial>
+
+</link>
+
+<joint name="core_joint" type="fixed">
+	<parent link="core"/>
+	<child link="core_hinge"/>
+	<origin xyz="0 0 0.8"/>
+</joint>
+
+<link name="core_hinge">
+
+	<visual>
+		<geometry>
+			<cylinder length="0.3" radius="0.25"/>
+		</geometry>
+		<origin rpy="1.5708 0 0" xyz="0 0 0"/>
+		<material name="bronze">
+			<color rgba="1 0.7 0 1"/>
+		</material>
+	</visual>
+
+	<collision>
+		<geometry>
+			<cylinder length="0.3" radius="0.25"/>
+		</geometry>
+		<origin rpy="1.5708 0 0" xyz="0 0 0"/>
+	</collision>
+
+	<inertial>
+		<mass value="5"/>
+		<inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01"/>
+		<origin rpy="1.5708 0 0" xyz="0 0 0"/>
+	</inertial>
+
+</link>
+
+<joint name="shoulder_joint" type="revolute">
+	<parent link="core_hinge"/>
+	<child link="upper_arm_link"/>
+	<origin xyz="0 0 0"/>
+	<axis xyz="0 1 0"/>
+	<limit effort="300" velocity="1.0" lower="-1.5708" upper="1.5708"/>
+</joint>
+
+<link name="upper_arm_link">
+
+	<visual>
+		<geometry>
+			<box size="0.1 0.2 1.5"/>
+		</geometry>
+		<origin rpy="0 0 0" xyz="0 0 0.75"/>
+		<material name="grey">
+			<color rgba="0.1 0.1 0.1 0.9"/>
+		</material>
+	</visual>
+
+	<collision>
+		<geometry>
+			<box size="0.1 0.2 1.5"/>
+		</geometry>
+		<origin rpy="0 0 0" xyz="0 0 0.75"/>
+	</collision>
+
+	<inertial>
+		<mass value="1"/>
+		<inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01"/>
+		<origin rpy="0 0 0" xyz="0 0 0.75"/>
+	</inertial>
+
+</link>
+
+<joint name="upper_arm_link_joint" type="fixed">
+	<parent link="upper_arm_link"/>
+	<child link="upper_arm_link_hinge"/>
+	<origin xyz="0 0 1.5"/>
+</joint>
+
+<link name="upper_arm_link_hinge">
+
+	<visual>
+		<geometry>
+			<cylinder length="0.3" radius="0.15"/>
+		</geometry>
+		<origin rpy="1.5708 0 0" xyz="0 0 0"/>
+		<material name="bronze">
+			<color rgba="1 0.7 0 1"/>
+		</material>
+	</visual>
+
+	<collision>
+		<geometry>
+			<cylinder length="0.3" radius="0.15"/>
+		</geometry>
+		<origin rpy="1.5708 0 0" xyz="0 0 0"/>
+	</collision>
+
+	<inertial>
+		<mass value="1"/>
+		<inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01"/>
+		<origin rpy="1.5708 0 0" xyz="0 0 0"/>
+	</inertial>
+
+</link>
+
+<joint name="elbow_joint" type="revolute">
+	<parent link="upper_arm_link_hinge"/>
+	<child link="lower_arm_link"/>
+	<origin xyz="0 0 0"/>
+	<axis xyz="0 1 0"/>
+	<limit effort="300" velocity="1.0" lower="-2.5" upper="2.5"/>
+</joint>
+
+<link name="lower_arm_link">
+
+	<visual>
+		<geometry>
+			<box size="0.1 0.2 1.5"/>
+		</geometry>
+		<origin rpy="0 0 0" xyz="0 0 0.75"/>
+		<material name="grey">
+			<color rgba="0.1 0.1 0.1 0.9"/>
+		</material>
+	</visual>
+
+	<collision>
+		<geometry>
+			<box size="0.1 0.2 1.5"/>
+		</geometry>
+		<origin rpy="0 0 0" xyz="0 0 0.75"/>
+	</collision>
+
+	<inertial>
+		<mass value="1"/>
+		<inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01"/>
+		<origin rpy="0 0 0" xyz="0 0 0.75"/>
+	</inertial>
+
+</link>
+
+<joint name="lower_arm_link_joint" type="fixed">
+	<parent link="lower_arm_link"/>
+	<child link="lower_arm_link_hinge"/>
+	<origin xyz="0 0 1.5"/>
+</joint>
+
+<link name="lower_arm_link_hinge">
+
+	<visual>
+		<geometry>
+			<cylinder length="0.3" radius="0.15"/>
+		</geometry>
+		<origin rpy="1.5708 0 0" xyz="0 0 0"/>
+		<material name="bronze">
+			<color rgba="1 0.7 0 1"/>
+		</material>
+	</visual>
+
+	<collision>
+		<geometry>
+			<cylinder length="0.3" radius="0.15"/>
+		</geometry>
+		<origin rpy="1.5708 0 0" xyz="0 0 0"/>
+	</collision>
+
+	<inertial>
+		<mass value="1"/>
+		<inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01"/>
+		<origin rpy="1.5708 0 0" xyz="0 0 0"/>
+	</inertial>
+
+</link>
+
+<joint name="wrist_joint" type="revolute">
+	<parent link="lower_arm_link_hinge"/>
+	<child link="palm"/>
+	<origin xyz="0 0 0"/>
+	<axis xyz="0 1 0"/>
+	<limit effort="300" velocity="1.0" lower="-2.5" upper="2.5"/>
+</joint>
+
+<link name="palm">
+
+	<visual>
+		<geometry>
+			<box size="0.1 0.2 0.4"/>
+		</geometry>
+		<origin rpy="0 0 0" xyz="0 0 0.2"/>
+		<material name="light_grey">
+			<color rgba="0.5 0.5 0.5 1"/>
+		</material>
+	</visual>
+
+	<collision>
+		<geometry>
+			<box size="0.1 0.2 0.4"/>
+		</geometry>
+		<origin rpy="0 0 0" xyz="0 0 0.2"/>
+	</collision>
+
+	<inertial>
+		<mass value="1"/>
+		<inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01"/>
+		<origin rpy="0 0 0" xyz="0 0 0.2"/>
+	</inertial>
+
+</link>
+
+<joint name="finger_joint_1" type="revolute">
+	<parent link="palm"/>
+	<child link="finger_1"/>
+	<origin xyz="0 0.05 0.3"/>
+	<axis xyz="1 0 0"/>
+	<limit effort="300" velocity="1.0" lower="-1" upper="0"/>
+</joint>
+
+<joint name="finger_joint_2" type="revolute">
+	<parent link="palm"/>
+	<child link="finger_2"/>
+	<origin xyz="0 -0.05 0.3"/>
+	<axis xyz="1 0 0"/>
+	<limit effort="300" velocity="1.0" lower="0" upper="1"/>
+</joint>
+
+<link name="finger_1">
+
+	<visual>
+		<geometry>
+			<box size="0.1 0.1 0.5"/>
+		</geometry>
+		<origin rpy="0 0 0" xyz="0 0 0.25"/>
+		<material name="light_grey">
+			<color rgba="0.5 0.5 0.5 1"/>
+		</material>
+	</visual>
+
+	<collision>
+		<geometry>
+			<box size="0.1 0.1 0.5"/>
+		</geometry>
+		<origin rpy="0 0 0" xyz="0 0 0.25"/>
+	</collision>
+
+	<inertial>
+		<mass value="1"/>
+		<inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01"/>
+		<origin rpy="0 0 0" xyz="0 0 0.25"/>
+	</inertial>
+
+</link>
+
+<link name="finger_2">
+
+	<visual>
+		<geometry>
+			<box size="0.1 0.1 0.5"/>
+		</geometry>
+		<origin rpy="0 0 0" xyz="0 0 0.25"/>
+		<material name="light_grey">
+			<color rgba="0.5 0.5 0.5 1"/>
+		</material>
+	</visual>
+
+	<collision>
+		<geometry>
+			<box size="0.1 0.1 0.5"/>
+		</geometry>
+		<origin rpy="0 0 0" xyz="0 0 0.25"/>
+	</collision>
+
+	<inertial>
+		<mass value="1"/>
+		<inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01"/>
+		<origin rpy="0 0 0" xyz="0 0 0.25"/>
+	</inertial>
+
+</link>
+
+</robot>
+
